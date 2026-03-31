@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Psymeo Clinic palette — warm purple-violet + gold */
+    /* Primary: deep warm purple */
+    --primary: 0.38 0.12 290;
+    --primary-foreground: 1 0 0;
+    --primary-hover: 0.32 0.11 290;
+
+    /* Surfaces */
+    --background: 1 0 0;
+    --foreground: 0.15 0.015 285;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.015 285;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.015 285;
+
+    /* Secondary (soft lavender) */
+    --secondary: 0.94 0.03 290;
+    --secondary-foreground: 0.15 0.015 285;
+
+    /* Muted */
+    --muted: 0.95 0.015 285;
+    --muted-foreground: 0.52 0.04 285;
+
+    /* Accent (warm gold-ivory) */
+    --accent: 0.96 0.025 60;
+    --accent-foreground: 0.15 0.015 285;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / Input / Ring */
+    --border: 0.92 0.03 285;
+    --input: 0.92 0.03 285;
+    --ring: 0.38 0.12 290;
+
+    /* Semantic section backgrounds */
+    --hero-bg: 0.92 0.04 290;
+    --mint-bg: 0.94 0.03 290;
+    --beige-bg: 0.96 0.025 60;
+    --teal-icon-bg: 0.94 0.04 280;
+    --teal-icon: 0.52 0.1 290;
+    --body-text: 0.35 0.025 285;
+    --muted-text: 0.52 0.04 285;
+    --input-border: 0.88 0.03 285;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 290;
+    --chart-3: 0.38 0.12 290;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.97 0.02 285;
+    --sidebar-foreground: 0.15 0.015 285;
+    --sidebar-primary: 0.38 0.12 290;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.03 290;
+    --sidebar-accent-foreground: 0.15 0.015 285;
+    --sidebar-border: 0.92 0.03 285;
+    --sidebar-ring: 0.38 0.12 290;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .section-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.92 0.04 290) 0%,
+      oklch(0.96 0.025 60) 60%,
+      oklch(0.93 0.03 168) 100%
+    );
+  }
+  .section-mint {
+    background-color: oklch(var(--mint-bg));
+  }
+  .section-beige {
+    background-color: oklch(var(--beige-bg));
+  }
+  .teal-icon-bg {
+    background-color: oklch(var(--teal-icon-bg));
+  }
+  .text-body {
+    color: oklch(var(--body-text));
+  }
+  .text-muted-clinic {
+    color: oklch(var(--muted-text));
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground rounded-full px-6 py-3 font-semibold text-sm transition-all duration-200 hover:opacity-90 active:scale-95 shadow-sm;
+  }
+  .btn-primary-lg {
+    @apply bg-primary text-primary-foreground rounded-full px-8 py-4 font-semibold text-base transition-all duration-200 hover:opacity-90 active:scale-95 shadow-md;
+  }
+}
